@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmake --build build*)",
+      "Bash(cmake -S . -B build*)",
+      "Bash(./build/fsz-tests)",
+      "Bash(./build/fsz-cli *)",
+      "Bash(scripts/snapshot.sh *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/slop/slop_check.py --hook pre-bash", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/slop/slop_check.py --hook post-edit", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
